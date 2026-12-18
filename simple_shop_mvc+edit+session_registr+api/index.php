@@ -107,6 +107,8 @@ switch ($page) {
         $controller = new ApiController($db, $auth);
         if ($action === 'orders') {
             $controller->getCustomerOrders();
+        } elseif ($action === 'count') {
+            $controller->getProductsCount();
         } elseif ($action === 'price') {
             $controller->getPrice();
         } elseif ($action === 'search') {

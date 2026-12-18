@@ -463,6 +463,13 @@ class ApiController extends Controller {
         return $products;
     }
       
+    public function getProductsCount() {
+        $result = $this->db->query('SELECT COUNT(*) AS count FROM products');
+        $row = $result->fetch_assoc();
+
+        echo json_encode(['success' => true, 'count' => (int)$row['count']]);
+    }
+
     /**
      * API для получения всех товаров
      */
