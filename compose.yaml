@@ -6,6 +6,7 @@ services:
     volumes:
       - shop_data:/var/lib/mysql
       - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
     environment:
       MARIADB_DATABASE: my_shop+edit+session
       MARIADB_USER: shop
